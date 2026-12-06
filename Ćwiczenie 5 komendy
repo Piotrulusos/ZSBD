@@ -1,0 +1,161 @@
+SET SERVEROUTPUT ON
+
+-- zad 1 i 2
+DECLARE
+  numer_max NUMBER;
+  nazwa departments.department_name%TYPE := 'EDUCATION';
+BEGIN
+  SELECT MAX(department_id) INTO numer_max FROM departments;
+  DBMS_OUTPUT.PUT_LINE('numer_max: ' || numer_max);
+
+  INSERT INTO departments (department_id, department_name)
+  VALUES (numer_max + 10, nazwa);
+
+  UPDATE departments SET location_id = 3000
+  WHERE department_id = numer_max + 10;
+
+  COMMIT;
+END;
+/
+
+select * from departments where department_name = 'EDUCATION';
+
+-- zad 3
+CREATE TABLE nowa (liczba VARCHAR2(10));
+
+BEGIN
+  FOR i IN 1..10 LOOP
+    IF i IN (4, 6) THEN
+      CONTINUE;
+    END IF;
+    INSERT INTO nowa VALUES (TO_CHAR(i));
+  END LOOP;
+  COMMIT;
+END;
+/
+
+select * from nowa;
+
+-- zad 4
+DECLARE
+  kraj countries%ROWTYPE;
+BEGIN
+  SELECT * INTO kraj FROM countries WHERE country_id = 'CA';
+  DBMS_OUTPUT.PUT_LINE('Nazwa: ' || kraj.country_name || ', region_id: ' || kraj.region_id);
+END;
+/
+
+-- zad 5
+DECLARE
+  stanowisko jobs%ROWTYPE;
+  licznik NUMBER := 0;
+  CURSOR c_managerowie IS
+    SELECT * FROM jobs WHERE job_title LIKE '%Manager%';
+BEGIN
+  OPEN c_managerowie;
+  LOOP
+    FETCH c_managerowie INTO stanowisko;
+    EXIT WHEN c_managerowie%NOTFOUND;
+    UPDATE jobs SET min_salary = min_salary * 1.05
+    WHERE job_id = stanowisko.job_id;
+    licznik := licznik + SQL%ROWCOUNT;
+  END LOOP;
+  CLOSE c_managerowie;
+  DBMS_OUTPUT.PUT_LINE('Zaktualizowano rekordow: ' || licznik);
+END;
+/
+
+select * from jobs where job_title like '%Manager%';
+
+-- 5a
+ROLLBACK;
+
+select * from jobs where job_title like '%Manager%';
+
+-- zad 6
+DECLARE
+  stanowisko jobs%ROWTYPE;
+BEGIN
+  SELECT * INTO stanowisko FROM jobs
+  WHERE max_salary = (SELECT MAX(max_salary) FROM jobs);
+  DBMS_OUTPUT.PUT_LINE(stanowisko.job_id || ', ' || stanowisko.job_title || ', min: '
+    || stanowisko.min_salary || ', max: ' || stanowisko.max_salary);
+END;
+/
+
+-- zad 7
+DECLARE
+  CURSOR c_kraje (p_region countries.region_id%TYPE) IS
+    SELECT c.country_name,
+           (SELECT COUNT(*)
+            FROM employees e
+            JOIN departments d ON e.department_id = d.department_id
+            JOIN locations l ON d.location_id = l.location_id
+            WHERE l.country_id = c.country_id) AS liczba_pracownikow
+    FROM countries c
+    WHERE c.region_id = p_region;
+BEGIN
+  FOR kraj IN c_kraje(1) LOOP
+    DBMS_OUTPUT.PUT_LINE(kraj.country_name || ': ' || kraj.liczba_pracownikow);
+  END LOOP;
+END;
+/
+
+-- zad 8
+DECLARE
+  CURSOR c_dzial50 IS
+    SELECT salary, last_name FROM employees WHERE department_id = 50;
+BEGIN
+  FOR pracownik IN c_dzial50 LOOP
+    IF pracownik.salary > 3100 THEN
+      DBMS_OUTPUT.PUT_LINE(pracownik.last_name || ' - nie dawac podwyzki');
+    ELSE
+      DBMS_OUTPUT.PUT_LINE(pracownik.last_name || ' - dac podwyzke');
+    END IF;
+  END LOOP;
+END;
+/
+
+-- zad 9
+DECLARE
+  CURSOR c_pracownicy (p_od NUMBER, p_do NUMBER, p_imie VARCHAR2) IS
+    SELECT salary, first_name, last_name
+    FROM employees
+    WHERE salary BETWEEN p_od AND p_do
+      AND UPPER(first_name) LIKE '%' || UPPER(p_imie) || '%';
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('a) 1000-5000, imie z litera a');
+  FOR p IN c_pracownicy(1000, 5000, 'a') LOOP
+    DBMS_OUTPUT.PUT_LINE(p.first_name || ' ' || p.last_name || ' ' || p.salary);
+  END LOOP;
+
+  DBMS_OUTPUT.PUT_LINE('b) 5000-20000, imie z litera u');
+  FOR p IN c_pracownicy(5000, 20000, 'u') LOOP
+    DBMS_OUTPUT.PUT_LINE(p.first_name || ' ' || p.last_name || ' ' || p.salary);
+  END LOOP;
+END;
+/
+
+-- zad 10
+CREATE TABLE statystyki_menedzerow (
+  manager_id NUMBER(6),
+  liczba_podwladnych NUMBER,
+  roznica_pensji NUMBER(8,2)
+);
+
+DECLARE
+  CURSOR c_menedzerowie IS
+    SELECT manager_id, COUNT(*) AS liczba, MAX(salary) - MIN(salary) AS roznica
+    FROM employees
+    WHERE manager_id IS NOT NULL
+    GROUP BY manager_id;
+BEGIN
+  FOR m IN c_menedzerowie LOOP
+    INSERT INTO statystyki_menedzerow (manager_id, liczba_podwladnych, roznica_pensji)
+    VALUES (m.manager_id, m.liczba, m.roznica);
+  END LOOP;
+  COMMIT;
+END;
+/
+
+select * from statystyki_menedzerow order by manager_id;
