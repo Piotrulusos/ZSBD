@@ -1,0 +1,127 @@
+Procedure DODAJ_JOB compiled
+
+Dodano stanowisko IT_DBA
+Stanowisko IT_DBA juz istnieje
+Blad: ORA-01400: nie można wstawić wartości NULL do ("NSTMSU_KOWALCZYKP"."JOBS"."JOB_TITLE")
+
+
+PL/SQL procedure successfully completed.
+
+
+0 rows updated.
+
+
+Procedure ZMIEN_JOB_TITLE compiled
+
+Zmieniono nazwe stanowiska IT_DBA
+No jobs updated - brak stanowiska BRAK (kod bledu: 1)
+
+
+PL/SQL procedure successfully completed.
+
+
+JOB_ID     JOB_TITLE                           MIN_SALARY MAX_SALARY
+---------- ----------------------------------- ---------- ----------
+IT_DBA     Administrator baz danych Oracle                          
+
+
+Procedure USUN_JOB compiled
+
+Usunieto stanowisko IT_DBA
+No jobs deleted - brak stanowiska IT_DBA
+Blad: ORA-02292: naruszono więzy spójności (NSTMSU_KOWALCZYKP.FK_EMPLOYEES_JOB) - znaleziono rekord podrzędny
+
+
+PL/SQL procedure successfully completed.
+
+
+Procedure DANE_PRACOWNIKA compiled
+
+King 24000
+Brak pracownika o id 999
+
+
+PL/SQL procedure successfully completed.
+
+
+Sequence SEQ_EMPLOYEES created.
+
+
+Procedure DODAJ_PRACOWNIKA compiled
+
+Dodano pracownika o id 300
+Dodano pracownika o id 301
+Wynagrodzenie 25000 jest wyzsze niz 20000
+
+
+PL/SQL procedure successfully completed.
+
+
+EMPLOYEE_ID FIRST_NAME           LAST_NAME                 EMAIL                         SALARY JOB_ID     DEPARTMENT_ID
+----------- -------------------- ------------------------- ------------------------- ---------- ---------- -------------
+        300 Jan                  Nowak                     EMP300                          3000 IT_PROG               60
+        301 Anna                 Kowalska                  EMP301                          5000 IT_PROG               60
+
+
+Rollback complete.
+
+
+Procedure SREDNIA_PODWLADNYCH compiled
+
+
+PL/SQL procedure successfully completed.
+
+
+   SREDNIA
+----------
+     11100
+
+
+Procedure PODWYZKA_W_DZIALE compiled
+
+Hunold: 10350 poza widelkami 4000-10000, bez zmian
+Ernst: 6000 -> 6900
+Lorentz: 4200 -> 4830
+Pataballa: 4800 -> 5520
+Austin: 4800 -> 5520
+Blad -2291: nie ma departamentu 999
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+Procedure PRZENIES_PRACOWNIKA compiled
+
+Pracownik 104 przeniesiony do departamentu 50
+Departament 999 nie istnieje
+Pracownik 999 nie istnieje
+
+
+PL/SQL procedure successfully completed.
+
+
+EMPLOYEE_ID LAST_NAME                 DEPARTMENT_ID
+----------- ------------------------- -------------
+        104 Ernst                                50
+
+
+Rollback complete.
+
+
+Procedure USUN_DEPARTAMENT compiled
+
+
+1 row inserted.
+
+Usunieto departament 500
+Blad: ORA-20001: Departament 60 ma pracownikow: 5
+Blad: ORA-20002: Departament 999 nie istnieje
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
