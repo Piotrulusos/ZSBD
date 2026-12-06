@@ -1,0 +1,208 @@
+numer_max: 270
+
+
+PL/SQL procedure successfully completed.
+
+
+DEPARTMENT_ID DEPARTMENT_NAME                MANAGER_ID LOCATION_ID
+------------- ------------------------------ ---------- -----------
+          280 EDUCATION                                        3000
+
+
+Table NOWA created.
+
+
+PL/SQL procedure successfully completed.
+
+
+LICZBA    
+----------
+1
+2
+3
+5
+7
+8
+9
+10
+
+8 rows selected. 
+
+Nazwa: Canada, region_id: 2
+
+
+PL/SQL procedure successfully completed.
+
+Zaktualizowano rekordow: 6
+
+
+PL/SQL procedure successfully completed.
+
+
+JOB_ID     JOB_TITLE                           MIN_SALARY MAX_SALARY
+---------- ----------------------------------- ---------- ----------
+FI_MGR     Finance Manager                           8610      16000
+AC_MGR     Accounting Manager                        8610      16000
+SA_MAN     Sales Manager                            10500      20080
+PU_MAN     Purchasing Manager                        8400      15000
+ST_MAN     Stock Manager                             5775       8500
+MK_MAN     Marketing Manager                         9450      15000
+
+6 rows selected. 
+
+
+Rollback complete.
+
+
+JOB_ID     JOB_TITLE                           MIN_SALARY MAX_SALARY
+---------- ----------------------------------- ---------- ----------
+FI_MGR     Finance Manager                           8200      16000
+AC_MGR     Accounting Manager                        8200      16000
+SA_MAN     Sales Manager                            10000      20080
+PU_MAN     Purchasing Manager                        8000      15000
+ST_MAN     Stock Manager                             5500       8500
+MK_MAN     Marketing Manager                         9000      15000
+
+6 rows selected. 
+
+AD_PRES, President, min: 20080, max: 40000
+
+
+PL/SQL procedure successfully completed.
+
+Belgium: 0
+Switzerland: 0
+Germany: 1
+Denmark: 0
+France: 0
+Italy: 0
+Netherlands: 0
+United Kingdom: 35
+
+
+PL/SQL procedure successfully completed.
+
+Weiss - nie dawac podwyzki
+Fripp - nie dawac podwyzki
+Kaufling - nie dawac podwyzki
+Vollman - nie dawac podwyzki
+Mourgos - nie dawac podwyzki
+Nayer - nie dawac podwyzki
+Mikkilineni - dac podwyzke
+Landry - dac podwyzke
+Markle - dac podwyzke
+Bissot - nie dawac podwyzki
+Atkinson - dac podwyzke
+Marlow - dac podwyzke
+Olson - dac podwyzke
+Mallin - nie dawac podwyzki
+Rogers - dac podwyzke
+Gee - dac podwyzke
+Philtanker - dac podwyzke
+Ladwig - nie dawac podwyzki
+Stiles - nie dawac podwyzki
+Seo - dac podwyzke
+Patel - dac podwyzke
+Rajs - nie dawac podwyzki
+Davies - dac podwyzke
+Matos - dac podwyzke
+Vargas - dac podwyzke
+Taylor - nie dawac podwyzki
+Fleaur - dac podwyzke
+Sullivan - dac podwyzke
+Geoni - dac podwyzke
+Sarchand - nie dawac podwyzki
+Bull - nie dawac podwyzki
+Dellinger - nie dawac podwyzki
+Cabrio - dac podwyzke
+Chung - nie dawac podwyzki
+Dilly - nie dawac podwyzki
+Gates - dac podwyzke
+Perkins - dac podwyzke
+Bell - nie dawac podwyzki
+Everett - nie dawac podwyzki
+McCain - nie dawac podwyzki
+Jones - dac podwyzke
+Walsh - dac podwyzke
+Feeney - dac podwyzke
+OConnell - dac podwyzke
+Grant - dac podwyzke
+
+
+PL/SQL procedure successfully completed.
+
+a) 1000-5000, imie z litera a
+David Austin 4800
+Valli Pataballa 4800
+Diana Lorentz 4200
+Alexander Khoo 3100
+Sigal Tobias 2800
+Karen Colmenares 2500
+Julia Nayer 3200
+James Landry 2400
+Laura Bissot 3300
+James Marlow 2500
+Jason Mallin 3300
+Michael Rogers 2900
+Hazel Philtanker 2200
+Joshua Patel 2500
+Trenna Rajs 3500
+Randall Matos 2600
+Jean Fleaur 3100
+Martha Sullivan 2500
+Girard Geoni 2800
+Nandita Sarchand 4200
+Alexis Bull 4100
+Julia Dellinger 3400
+Anthony Cabrio 3000
+Randall Perkins 2500
+Sarah Bell 4000
+Samuel McCain 3200
+Vance Jones 2800
+Alana Walsh 3100
+Donald OConnell 2600
+Douglas Grant 2600
+b) 5000-20000, imie z litera u
+Bruce Ernst 6000
+Jose Manuel Urman 7800
+Luis Popp 6900
+Louise Doran 7500
+Sundar Ande 6400
+Sundita Kumar 6100
+Susan Mavris 6500
+
+
+PL/SQL procedure successfully completed.
+
+
+Table STATYSTYKI_MENEDZEROW created.
+
+
+PL/SQL procedure successfully completed.
+
+
+MANAGER_ID LICZBA_PODWLADNYCH ROZNICA_PENSJI
+---------- ------------------ --------------
+       100                 14          11200
+       101                  5           7608
+       102                  1              0
+       103                  4           1800
+       108                  5           2100
+       114                  5            600
+       120                  8           1000
+       121                  8           2100
+       122                  8           1600
+       123                  8           1500
+       124                  8           1000
+
+MANAGER_ID LICZBA_PODWLADNYCH ROZNICA_PENSJI
+---------- ------------------ --------------
+       145                  6           3000
+       146                  6           3000
+       147                  6           4300
+       148                  6           5400
+       149                  6           4800
+       201                  1              0
+       205                  1              0
+
+18 rows selected. 
